@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Countdown Timer</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <h1>Countdown Timer</h1>
+  <input type="number" id="minutes" placeholder="Minutes">
+  <input type="number" id="seconds" placeholder="Seconds">
+  <div id="countdown" class="timer-display">00:00</div>
+  <button onclick="startTimer()">Start</button>
+  <button onclick="stopTimer()">Stop</button>
+  <script src="assets/app.js"></script>
+  <script>
+    function startTimer() {
+      const m = parseInt(document.getElementById("minutes").value || 0);
+      const s = parseInt(document.getElementById("seconds").value || 0);
+      startCountdown((m*60)+s, "countdown");
+    }
+    function stopTimer(){ clearInterval(timerInterval);}
+  </script>
+</body>
+</html>

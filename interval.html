@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interval Timer</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <h1>Interval Timer (Workout)</h1>
+  <input type="number" id="work" placeholder="Work (sec)">
+  <input type="number" id="rest" placeholder="Rest (sec)">
+  <input type="number" id="rounds" placeholder="Rounds">
+  <div id="intervalDisplay" class="timer-display">00:00</div>
+  <button onclick="startInterval()">Start</button>
+  <script src="assets/app.js"></script>
+  <script>
+    function startInterval(){
+      let work=parseInt(document.getElementById("work").value||30);
+      let rest=parseInt(document.getElementById("rest").value||10);
+      let rounds=parseInt(document.getElementById("rounds").value||3);
+      function doRound(r){
+        if(r===0) return;
+        startCountdown(work,"intervalDisplay");
+        setTimeout(()=>{
+          playSound("beep");
+          startCountdown(rest,"intervalDisplay");
+          setTimeout(()=>doRound(r-1), rest*1000+1000);
+        }, work*1000+1000);
+      }
+      doRound(rounds);
+    }
+  </script>
+</body>
+</html>

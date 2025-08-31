@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pomodoro Timer</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <h1>Pomodoro Timer</h1>
+  <div id="pomodoroDisplay" class="timer-display">25:00</div>
+  <button onclick="startPomodoro()">Start</button>
+  <script src="assets/app.js"></script>
+  <script>
+    function startPomodoro(){
+      startCountdown(25*60,"pomodoroDisplay");
+      setTimeout(()=>{
+        playSound("chime");
+        alert("Break time!");
+        startCountdown(5*60,"pomodoroDisplay");
+      },25*60*1000+1000);
+    }
+  </script>
+</body>
+</html>

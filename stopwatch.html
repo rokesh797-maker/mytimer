@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stopwatch</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <h1>Stopwatch</h1>
+  <div id="stopwatch" class="timer-display">00:00:00</div>
+  <button onclick="startStopwatch()">Start</button>
+  <button onclick="stopStopwatch()">Stop</button>
+  <button onclick="resetStopwatch()">Reset</button>
+  <script>
+    let stopwatchInterval, elapsed = 0;
+    function updateStopwatch() {
+      elapsed += 10;
+      let h = String(Math.floor(elapsed / 3600000)).padStart(2,"0");
+      let m = String(Math.floor((elapsed % 3600000) / 60000)).padStart(2,"0");
+      let s = String(Math.floor((elapsed % 60000) / 1000)).padStart(2,"0");
+      let ms = String(elapsed % 1000).padStart(3,"0").slice(0,2);
+      document.getElementById("stopwatch").textContent = `${h}:${m}:${s}:${ms}`;
+    }
+    function startStopwatch(){ stopStopwatch(); stopwatchInterval=setInterval(updateStopwatch,10);}
+    function stopStopwatch(){ clearInterval(stopwatchInterval);}
+    function resetStopwatch(){ stopStopwatch(); elapsed=0; document.getElementById("stopwatch").textContent="00:00:00:00";}
+  </script>
+</body>
+</html>
